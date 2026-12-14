@@ -1,0 +1,480 @@
+/* Palette: a slate booklet cover, gray paper, dark ink, one ultramarine stamp-ink accent. */
+:root {
+  --cover: #2a3a4f;
+  --cover-ink: #f4f6f8;
+  --cover-muted: #b4c0cc;
+  --paper: #e8ecef;
+  --sheet: #fff;
+  --ink: #18222e;
+  --muted: #586574;
+  --rule: #d3d9de;
+  --rule-strong: #b3bdc6;
+  --field-border: #8f9ba7;
+  --stamp: #3340a6;
+  --stamp-dark: #242e80;
+  --stamp-wash: #eef0fb;
+  --stamp-ring: rgba(51, 64, 166, 0.28);
+  --error: #a8251c;
+  --caution: #8a5300;
+  --font: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --display: "Gill Sans", "Gill Sans MT", Seravek, Calibri, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 var(--font);
+}
+
+a { color: var(--stamp); text-underline-offset: 2px; }
+a:hover { color: var(--stamp-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Cover: the booklet ---- */
+
+.cover {
+  background: var(--cover);
+  color: var(--cover-ink);
+}
+
+.cover-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 34px 32px 38px;
+}
+
+/* The oval country sign from the 1949 road traffic convention. */
+.oval {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #000;
+  color: #000;
+  font: 700 23px/1 var(--display);
+  letter-spacing: 0.05em;
+}
+
+.cover h1 {
+  margin: 0;
+  font: 600 clamp(26px, 3.2vw, 36px)/1.15 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 68ch;
+  margin: 8px 0 0;
+  color: var(--cover-muted);
+}
+
+/* ---- Layout ---- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 32px 88px;
+  /* The stamp starts its animation at 1.7x scale; without this, phones zoom out to fit it. */
+  overflow-x: clip;
+}
+
+.main-col { display: grid; gap: 16px; min-width: 0; }
+
+.sheet {
+  background: var(--sheet);
+  border-radius: 8px;
+  padding: 6px 44px 36px;
+}
+
+/* ---- Sections ---- */
+
+.section {
+  min-width: 0;
+  margin: 0;
+  padding: 30px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section > legend {
+  float: left; /* keeps the legend inside the padding like a heading */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 0;
+  font: 600 21px/1.3 var(--display);
+}
+.section > legend + * { clear: both; }
+
+/* A check appears when the section's required answers are complete. */
+.section[data-track] > legend::after {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--stamp) center / 12px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3 5 8.8l4.6-5.3' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.section.is-complete > legend::after { opacity: 1; }
+
+.nested { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
+
+.hint {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+small.hint { display: block; margin: 2px 0 0; line-height: 1.4; }
+
+em { font-style: normal; font-weight: 400; color: var(--muted); }
+
+/* ---- Fields ---- */
+
+.row {
+  display: grid;
+  gap: 18px 20px;
+}
+.row + .row { margin-top: 18px; }
+.cols-1 { grid-template-columns: minmax(0, 1fr); }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-city { grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-size: 15px; font-weight: 500; }
+
+input:not([type="radio"], [type="checkbox"], [type="file"]),
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+/* iOS Safari centers date values and collapses empty date fields. */
+input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+
+input:not([type="radio"], [type="checkbox"], [type="file"]):focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--stamp);
+  box-shadow: 0 0 0 3px var(--stamp-ring);
+}
+
+select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 17px center, right 12px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+input:user-invalid, select:user-invalid {
+  border-color: var(--error);
+  background-color: #fdf3f2;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--stamp);
+}
+
+/* ---- Choice chips (method, vehicles, permit type, return address) ---- */
+
+.group { margin-top: 26px; }
+.group-title { margin: 0 0 2px; padding: 0; font-size: 15px; font-weight: 500; }
+legend.group-title { margin-bottom: 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.15s, background-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip:has(input:checked) { border-color: var(--stamp); background: var(--stamp-wash); }
+
+/* The optional signing date shows its mm/dd/yyyy placeholder in gray until a date is picked. */
+input[name="signDate"][data-empty] { color: #8a95a1; }
+
+/* A warning that does not block the download. */
+.field-note { display: block; margin: 4px 0 0; color: var(--caution); font-size: 15px; line-height: 1.4; }
+
+/* Hover only where a pointer can hover, so a tap does not leave a stuck border. */
+@media (hover: hover) {
+  input:not([type="radio"], [type="checkbox"], [type="file"]):hover,
+  select:hover { border-color: var(--ink); }
+  .chip:hover { border-color: var(--muted); }
+  .chip:has(input:checked):hover { border-color: var(--stamp); }
+  button[type="submit"]:hover, .btn-primary:hover { background: var(--stamp-dark); }
+}
+
+/* ---- Actions ---- */
+
+.actions { padding-top: 30px; }
+
+button[type="submit"], .btn-primary {
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--stamp);
+  color: #fff;
+  font: 600 18px/1 var(--display);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+button[type="submit"]:active, .btn-primary:active { background: var(--stamp-dark); transform: translateY(1px); }
+button[type="submit"]:disabled { opacity: 0.6; cursor: progress; }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; background: var(--stamp); transform: none; }
+
+/* Status lines take no room until they have a message. */
+.status, .photo-status { margin: 0; }
+.status:not(:empty) { margin-top: 14px; }
+.photo-status:not(:empty) { margin-top: 12px; }
+.photo-status.is-warning { color: var(--error); }
+
+/* ---- Passport photos (optional, collapsed, outside the form) ---- */
+
+.photos { padding: 0 44px; }
+
+.photos > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.photos > summary::-webkit-details-marker { display: none; }
+.photos > summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: -4px 6px 0 auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.photos[open] > summary::after { margin-top: 6px; transform: rotate(-135deg); }
+
+.photos h2 { margin: 0; font: 600 21px/1.3 var(--display); }
+.photos-body { padding-bottom: 36px; }
+.photos .intro { margin: 0 0 14px; }
+
+.photo-steps { margin: 0 0 22px; padding-left: 22px; }
+.photo-steps li { margin-bottom: 8px; padding-left: 4px; }
+.photo-steps li::marker { color: var(--stamp); font-weight: 600; }
+
+.uploads { display: grid; gap: 10px; }
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 12px 12px 16px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  background: #fff;
+}
+.upload.is-added { border-color: var(--stamp); background: var(--stamp-wash); }
+.upload-text { display: flex; flex: 1 1 120px; flex-direction: column; gap: 2px; min-width: 0; }
+.upload-title { font: 600 17px/1.25 var(--display); }
+.upload-note { color: var(--muted); font-size: 14.5px; overflow-wrap: anywhere; }
+.upload .btn-secondary { min-width: 104px; }
+
+#print-download { margin-top: 18px; }
+
+.btn-secondary {
+  position: relative; /* anchors the hidden file input inside the button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--stamp);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--stamp);
+  font: 600 17px/1.2 var(--display);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-secondary:active { background: var(--stamp-wash); }
+.btn-secondary:has(input:focus-visible) { outline: 3px solid var(--stamp); outline-offset: 2px; }
+@media (hover: hover) {
+  .btn-secondary:hover { background: var(--stamp-wash); }
+}
+
+.print-preview { margin: 14px 0 0; }
+.print-preview canvas {
+  display: block;
+  width: 100%;
+  max-width: 300px; /* both prints are portrait 4 x 6 in. */
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: #fff;
+}
+.print-preview figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+/* ---- Next steps panel ---- */
+
+.steps {
+  position: sticky;
+  top: 24px;
+  scroll-margin-top: 36px; /* room for the stamp when the page scrolls here after a download */
+  padding: 28px 28px 24px;
+  background: var(--sheet);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.steps h2 {
+  margin: 0 0 16px;
+  font: 600 21px/1.3 var(--display);
+}
+
+.steps ol { margin: 0; padding-left: 22px; }
+.steps ol > li { margin-bottom: 12px; padding-left: 4px; }
+.steps ol > li::marker { color: var(--stamp); font-weight: 600; }
+.steps ul { margin: 8px 0 0; padding-left: 18px; }
+.steps ul li { margin-bottom: 4px; }
+
+.fine-print {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 14px;
+}
+.fine-print p { margin: 0 0 8px; }
+.fine-print p:last-child { margin: 0; }
+
+/* The one motion moment: a rubber stamp lands when the PDF is ready. */
+.stamp {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  padding: 6px 12px;
+  border: 3px solid var(--stamp);
+  border-radius: 6px;
+  outline: 1px solid var(--stamp);
+  outline-offset: 3px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--stamp);
+  font: 700 15px/1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.stamp.is-down { animation: stamp-down 280ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@keyframes stamp-down {
+  from { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+  to   { opacity: 1; transform: scale(1) rotate(-7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp.is-down { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ---- Smaller screens ---- */
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .steps { position: relative; top: 0; }
+}
+
+@media (max-width: 640px) {
+  .cover-inner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 18px 28px; }
+  .oval { width: 70px; height: 44px; font-size: 19px; }
+  .layout { padding: 16px 12px 48px; }
+  .sheet { padding: 0 18px 28px; }
+  .photos { padding: 0 18px; }
+  .photos-body { padding-bottom: 28px; }
+  .steps { padding: 24px 18px; }
+  .section { padding: 26px 0; }
+  .section > legend { font-size: 20px; }
+  .photos h2, .steps h2 { font-size: 20px; }
+  .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .cols-city { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cols-city > :first-child { grid-column: 1 / -1; }
+  .chip { font-size: 15px; padding: 0 14px 0 12px; }
+  button[type="submit"], .btn-primary { width: 100%; }
+  .stamp { top: -14px; right: 8px; }
+}
+
+/* Very narrow phones: "Choose a state" needs the full width. */
+@media (max-width: 400px) {
+  .cols-city { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phones in landscape: keep the cover short so the form shows on the first screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cover-inner { padding-top: 18px; padding-bottom: 20px; }
+  .oval { width: 64px; height: 40px; font-size: 17px; }
+  .cover h1 { font-size: 26px; }
+  .lede { margin-top: 6px; font-size: 16px; }
+}

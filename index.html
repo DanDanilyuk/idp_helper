@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IDP application helper</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-inner">
+      <span class="oval" aria-hidden="true">USA</span>
+      <div>
+        <h1>Fill out your International Driving Permit application</h1>
+        <p class="lede">
+          Answer the questions below to get AAA's application as a filled PDF,
+          ready to print and sign. Your answers stay in this browser.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="main-col">
+    <form id="idp-form" class="sheet" novalidate>
+      <fieldset class="section">
+        <legend>How will you apply?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="method" value="person" checked> In person at a AAA branch</label>
+          <label class="chip"><input type="radio" name="method" value="mail"> By mail</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="section" data-track>
+        <legend>About you</legend>
+        <p class="hint">Enter your name exactly as it appears on your driver's license.</p>
+        <div class="row cols-3">
+          <label class="field"><span>First name</span>
+            <input name="first" required autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false"></label>
+          <label class="field"><span>Middle name <em>(optional)</em></span>
+            <input name="middle" autocomplete="additional-name" autocapitalize="words" autocorrect="off" spellcheck="false"></label>
+          <label class="field"><span>Last name</span>
+            <input name="last" required autocomplete="family-name" autocapitalize="words" autocorrect="off" spellcheck="false"></label>
+        </div>
+        <div class="row cols-3">
+          <label class="field"><span>City of birth</span>
+            <input name="birthCity" required autocapitalize="words"></label>
+          <label class="field"><span>State or country of birth</span>
+            <input name="birthPlace" required autocapitalize="words"></label>
+          <label class="field"><span>Date of birth</span>
+            <input name="birthDate" type="date" required autocomplete="bday"></label>
+        </div>
+        <div class="row cols-2">
+          <label class="field"><span>Email</span>
+            <input name="email" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>Phone number</span>
+            <input name="phone" type="tel" required autocomplete="tel"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="section" data-track>
+        <legend>Driver's license</legend>
+        <div class="row cols-3">
+          <label class="field"><span>License number</span>
+            <input name="licNumber" required autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+          <label class="field"><span>State of issue</span>
+            <select name="licState" class="state-select" required></select></label>
+          <label class="field"><span>Expiration date</span>
+            <input name="licExp" type="date" required>
+            <small class="field-note" id="licExp-note" hidden></small></label>
+        </div>
+        <div class="group" id="vehicles">
+          <p class="group-title">Vehicles your license covers</p>
+          <p class="hint">Your permit will cover the same types. Choose all that apply.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="vehicle" value="car" checked> Passenger car</label>
+            <label class="chip"><input type="checkbox" name="vehicle" value="motorcycle"> Motorcycle</label>
+            <label class="chip"><input type="checkbox" name="vehicle" value="over7700"> Over 7,700 lbs</label>
+            <label class="chip"><input type="checkbox" name="vehicle" value="over8"> Over 8 seats</label>
+            <label class="chip"><input type="checkbox" name="vehicle" value="trailer"> Heavy trailer</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="section" data-track>
+        <legend>Home address</legend>
+        <div class="row cols-1">
+          <label class="field"><span>Street address</span>
+            <input name="street" required autocomplete="address-line1" autocapitalize="words"></label>
+        </div>
+        <div class="row cols-city">
+          <label class="field"><span>City</span>
+            <input name="city" required autocomplete="address-level2" autocapitalize="words"></label>
+          <label class="field"><span>State</span>
+            <select name="state" class="state-select" required autocomplete="address-level1"></select></label>
+          <label class="field"><span>ZIP code</span>
+            <input name="zip" required inputmode="numeric" pattern="\d{5}(-?\d{4})?"
+              autocomplete="postal-code" title="5 digits, or ZIP+4 like 12345-6789"></label>
+        </div>
+
+        <!-- By mail only: AAA mails the permit to the label at the bottom of the application. -->
+        <fieldset class="nested" id="return-section" disabled hidden>
+          <legend class="visually-hidden">Return address</legend>
+          <label class="chip"><input type="checkbox" name="sameAddress" checked> Mail my permit to this address</label>
+          <fieldset class="nested" id="return-fields" disabled hidden>
+            <legend class="group-title">Mail my permit to</legend>
+            <div class="row cols-1">
+              <label class="field"><span>Name</span>
+                <input name="retName" required autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false"></label>
+              <label class="field"><span>Street address</span>
+                <input name="retStreet" required autocapitalize="words"></label>
+            </div>
+            <div class="row cols-city">
+              <label class="field"><span>City</span>
+                <input name="retCity" required autocapitalize="words"></label>
+              <label class="field"><span>State</span>
+                <input name="retState" required autocapitalize="characters"></label>
+              <label class="field"><span>ZIP code</span>
+                <input name="retZip" required></label>
+            </div>
+            <div class="row cols-1">
+              <label class="field"><span>Country</span>
+                <input name="retCountry" value="USA" required></label>
+            </div>
+          </fieldset>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="section" data-track>
+        <legend>Trip and permit</legend>
+        <div class="row cols-2">
+          <label class="field"><span>Date you leave the U.S.</span>
+            <input name="departure" type="date" required></label>
+          <label class="field"><span>Date the permit starts</span>
+            <input name="effective" type="date" required>
+            <small class="hint">Within 6 months of the day you apply. The permit is good for one year.</small>
+            <small class="field-note" id="effective-note" hidden></small></label>
+        </div>
+        <div class="row cols-1">
+          <label class="field"><span>Address abroad <em>(optional)</em></span>
+            <input name="foreign" autocomplete="off" autocapitalize="words"></label>
+        </div>
+        <div class="group" role="radiogroup" aria-labelledby="permit-title">
+          <p class="group-title" id="permit-title">Permit type</p>
+          <p class="hint">Most countries use the International Driving Permit. Brazil needs the Inter-American one.</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="permit" value="idp" checked> International Driving Permit</label>
+            <label class="chip"><input type="radio" name="permit" value="iadp"> Inter-American Driving Permit</label>
+          </div>
+        </div>
+        <div class="group row cols-2">
+          <label class="field"><span>Date next to your signature <em>(optional)</em></span>
+            <input name="signDate" type="date">
+            <small class="hint">Leave it empty to write the date by hand when you sign.</small></label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="download">Download filled PDF</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+      <details class="sheet photos" id="photos">
+        <summary>
+          <h2 id="photos-heading">
+            <span data-method="person">Print your own passport photos</span><span data-method="mail" hidden>Print your photos and license copy</span>
+            <em>(optional)</em>
+          </h2>
+        </summary>
+        <div class="photos-body">
+          <p class="intro" data-method="person">Print your own photos instead of getting them at a branch.</p>
+          <p class="intro" data-method="mail" hidden>Print your two photos and a copy of both sides of your license on one 4&nbsp;×&nbsp;6&nbsp;in. photo print, then mail it with your application.</p>
+
+          <ol class="photo-steps" data-method="person">
+            <li>Take a photo of your face against a plain white wall.</li>
+            <li>Crop it to 2&nbsp;×&nbsp;2&nbsp;in. with the <a href="https://tsg.phototool.state.gov/photo" target="_blank" rel="noopener">State Department photo tool</a>, then save the cropped photo.</li>
+            <li>Upload the cropped photo below. This page puts six copies on one 4&nbsp;×&nbsp;6&nbsp;in. print, so you have spares.</li>
+            <li>Order it as a 4&nbsp;×&nbsp;6 photo print at a pharmacy or photo kiosk. If the kiosk asks, choose the option that does not crop the picture. Cut along the lines.</li>
+          </ol>
+          <ol class="photo-steps" data-method="mail" hidden>
+            <li>Take a photo of your face against a plain white wall. Crop it to 2&nbsp;×&nbsp;2&nbsp;in. with the <a href="https://tsg.phototool.state.gov/photo" target="_blank" rel="noopener">State Department photo tool</a>, then save it.</li>
+            <li>Take a photo of the front and the back of your license on a dark surface. Crop each one to the edges of the card.</li>
+            <li>Upload all three below. The print has your two photos on top, then the front and the back of your license.</li>
+            <li>Order it as a 4&nbsp;×&nbsp;6 photo print at a pharmacy or photo kiosk. If the kiosk asks, choose the option that does not crop the picture.</li>
+            <li>Cut off the two photos along the lines and sign the back of each one. Mail the photos and the license copy with your application.</li>
+          </ol>
+
+          <div class="uploads">
+            <div class="upload" data-slot="photo">
+              <span class="upload-text">
+                <span class="upload-title">Passport photo</span>
+                <span class="upload-note">Cropped to 2&nbsp;×&nbsp;2&nbsp;in.</span>
+              </span>
+              <label class="btn-secondary"><span class="upload-pick">Upload</span>
+                <input type="file" accept="image/*" class="visually-hidden" data-slot="photo" aria-label="Upload passport photo"></label>
+            </div>
+            <div class="upload" data-slot="front" data-method="mail" hidden>
+              <span class="upload-text">
+                <span class="upload-title">License front</span>
+                <span class="upload-note">Cropped to the edges of the card</span>
+              </span>
+              <label class="btn-secondary"><span class="upload-pick">Upload</span>
+                <input type="file" accept="image/*" class="visually-hidden" data-slot="front" aria-label="Upload front of license"></label>
+            </div>
+            <div class="upload" data-slot="back" data-method="mail" hidden>
+              <span class="upload-text">
+                <span class="upload-title">License back</span>
+                <span class="upload-note">Cropped to the edges of the card</span>
+              </span>
+              <label class="btn-secondary"><span class="upload-pick">Upload</span>
+                <input type="file" accept="image/*" class="visually-hidden" data-slot="back" aria-label="Upload back of license"></label>
+            </div>
+          </div>
+
+          <p id="print-status" class="photo-status" role="status" aria-live="polite"></p>
+          <figure class="print-preview" id="print-preview" hidden>
+            <canvas id="print-canvas" width="1200" height="1800" role="img"
+              aria-label="Preview of a 4 by 6 inch print with six 2 by 2 inch photos"></canvas>
+            <figcaption>Preview of the 4&nbsp;×&nbsp;6&nbsp;in. print. Your photos stay in this browser.</figcaption>
+          </figure>
+          <button type="button" class="btn-primary" id="print-download" hidden>Download 4×6 print</button>
+        </div>
+      </details>
+    </div>
+
+    <aside class="steps" id="steps" aria-labelledby="steps-heading">
+      <div class="stamp" id="stamp" hidden aria-hidden="true">Ready to sign</div>
+      <h2 id="steps-heading">Next steps: <span id="steps-method">in person</span></h2>
+
+      <ol data-method="person">
+        <li>Call your nearest AAA branch to make sure it offers IDP services.</li>
+        <li>Print the filled application. Sign it in ink in the signature box.</li>
+        <li>Bring these to the branch:
+          <ul>
+            <li>Your signed application</li>
+            <li>Two original passport photos, 2&nbsp;×&nbsp;2&nbsp;in. Most AAA branches can take them for you, or you can <a href="#photos">print your own</a>.</li>
+            <li>Your valid U.S. driver's license</li>
+            <li>The $20 permit fee</li>
+          </ul>
+        </li>
+      </ol>
+
+      <ol data-method="mail" hidden>
+        <li>Print the filled application. Sign it in ink in the signature box.</li>
+        <li>Get two identical passport photos, 2&nbsp;×&nbsp;2&nbsp;in., or <a href="#photos">print your own</a>. Sign the back of each one.</li>
+        <li>Photocopy both sides of your driver's license, or <a href="#photos">print them</a> with your photos.</li>
+        <li>Write a check or money order for $20, payable to AAA, from a U.S.-based bank. Do not send cash.</li>
+        <li>Optional: add U.S. funds for faster return mail. See rates at
+          <a href="https://www.usps.com" target="_blank" rel="noopener">USPS.com</a> or
+          <a href="https://www.fedex.com" target="_blank" rel="noopener">FedEx.com</a>.</li>
+        <li>Mail everything to your nearest AAA office. Ask that office which payment types it accepts.</li>
+      </ol>
+
+      <div class="fine-print">
+        <p>Carry your U.S. driver's license with the permit at all times. The permit is not valid for driving in the U.S.</p>
+        <p>Requirements are from
+          <a href="https://www.aaa.com/vacation/idpf.html#HowToApply" target="_blank" rel="noopener">AAA's IDP page</a>
+          and the application updated June 2026. This page is not made by AAA.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="pdf-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
